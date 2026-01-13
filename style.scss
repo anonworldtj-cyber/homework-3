@@ -1,0 +1,306 @@
+$c1: #023047;
+$c2: #fff;
+$c3: #FB8500;
+$c4: #219EBC;
+$c5: #000;
+$padding1: 30px 120px;
+$padding2: 20px 30px;
+$padding3: 10px 20px;
+$padding4: 15px 40px;
+$sizes: (
+    s-1: 60px,
+    s-2: 24px,
+    s-3: 20px,
+    s-4: 18px,
+);
+* {
+    font-family: "Stem", sans-serif;
+    margin: 0;
+}
+$displays: flex, inline-block, block, inline;
+$justifys: space-between, space-evenly, space-around, start;
+$aligns: start, end, center;
+@each $display in $displays {
+    .#{$display} {
+        display: $display;
+    } 
+}
+@each $justify in $justifys {
+    .#{$justify} {
+        justify-content: $justify;
+    } 
+}
+@each $align in $aligns {
+    .c#{$align} {
+        align-items: $align;
+    }  
+}
+@for $i from 1 through 10 {
+    .gap-#{$i} {
+        gap: $i * 10px;
+    }
+}
+@mixin button($bg, $c) {
+    background-color: $bg;
+    padding: $padding4;
+    color: $c;
+    font-size: map-get($sizes , s-3);
+    border: none;
+    font-weight: bold;
+    border-radius: 10px;
+}
+header {
+    padding: $padding1;
+    p {
+        font-size: map-get($sizes, s-5 );
+        color: $c1;
+        font-weight: bold;
+    }
+    h5{
+        font-size: map-get($sizes, s-4 );
+    }
+}
+.main1 {
+    background-image: url(./1.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 700px;
+    justify-items: center;
+    align-content: center;
+    color: $c2;
+    h1 {
+        font-size: map-get($sizes, s-1 );
+    }
+    p {
+        margin: 30px 0;
+        font-size: map-get($sizes, s-3 );
+    }
+    .btn1 {
+        @include button($c3, $c2)
+    }
+    .btn2 {
+        @include button($c2, $c3)
+    }
+}
+.main2 {
+    padding: $padding1;
+    justify-items: center;
+    align-content: center;
+    .blue {
+        color: $c4;
+        font-size: map-get($sizes, s-3 );
+        font-weight: bold;
+    }
+    h1 {
+        font-size: map-get($sizes, s-1);
+    }
+    .black {
+        font-size: map-get($sizes, s-3 );
+        font-weight: bold;
+    }
+    .box {
+        padding: $padding3;
+        width: 20%;
+        text-align: center;
+        img {
+            background-color: $c2;
+            padding: $padding3;
+            border-radius: 50%;
+            box-shadow: 0 0 10px $c1;
+            margin-bottom: 10px;
+        }
+    }
+}
+.main3 {
+    background-image: url(./3.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 700px;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    color: $c2;
+    p {
+        width: 50%;
+        margin: 10px 0
+    }
+    .blue {
+        color: $c4;
+        font-size: map-get($sizes, s-3 );
+        font-weight: bold;
+    }
+    button {
+        @include button($c3, $c2);
+    }
+    p {
+        font-size: map-get($sizes, s-3 );
+        font-weight: 300;
+    }
+}
+.main4 {
+    padding: $padding1;
+    justify-items: center;
+    align-content: center;
+    p {
+        margin: 10px 0;
+        color: $c1;
+    }
+    h2 {
+        color: $c3;
+        box-shadow: 0 0 15px $c1;
+        border-radius: 50%;
+        padding: $padding3;
+    }
+    .box {
+        width: 50%;
+        margin-bottom: 30px;
+    }
+}
+.main5 {
+    background-image: url(./3.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    padding: $padding1;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    color: $c2;
+    .blue {
+        color: $c4;
+        font-size: map-get($sizes, s-3 );
+        font-weight: bold;
+    }
+    h1 {
+        font-size: map-get($sizes, s-1);
+    }
+    .boxes {
+        flex-wrap: wrap;
+        .box {
+            width: 30%;
+            h3 {
+                margin: 10px 0;
+            }
+            img {
+                border-radius: 50%;
+                box-shadow: 0 0 15px $c1;
+            }
+        }
+    }
+}
+.main6 {
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    padding: $padding1;
+    p {
+        margin: 10px 0;
+        color: $c1;
+        font-size: map-get($sizes, s-3);
+        width: 50%;
+    }
+    h1 {
+        color: $c1;
+        font-size: map-get($sizes, s-1 );
+    }
+    .images {
+        flex-wrap: wrap;
+        img {
+            margin: 20px 0;
+        }
+    }
+}
+.main7 {
+    background-image: url(./11.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 700px;
+    padding: $padding1;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    color: $c2;
+    h1 {
+        font-size: map-get($sizes, s-1 );
+    }
+    p {
+        margin: 10px 0;
+        font-size: map-get($sizes, s-3);
+        width: 50%;
+    }
+}
+
+.main8 {
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    padding: $padding1;
+    p {
+        margin: 10px 0;
+        font-size: map-get($sizes, s-3);
+        width: 50%;
+    }
+    .box {
+        border-radius: 10px;
+        border: 1px solid $c1;
+        width: 30%;
+        padding: $padding3;
+    }
+}
+
+
+.main9 {
+    background-image: url(./11.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 700px;
+    padding: $padding1;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    color: $c2;
+    p {
+        margin: 10px 0;
+        font-size: map-get($sizes, s-3);
+        width: 50%;
+    }
+    input {
+        padding: $padding2;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+        width: 100%;
+        margin: 5px 0;
+    }
+    .radios {
+        width: 80%;
+        .radio {
+            label {
+                margin-left: -1180px;
+                font-size: map-get($sizes, s-3);
+                width: 50%;
+            }
+            input {
+                accent-color: $c1;
+            }
+            margin-left: -650px;
+        }
+    }
+}
+footer{
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    padding: $padding1;
+    background-color: $c1;
+    p {
+        margin: 10px 0;
+        font-weight: bold;
+        color: $c2;
+        font-size: map-get($sizes, s-3);
+    }
+}
